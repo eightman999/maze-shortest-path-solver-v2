@@ -1,3 +1,8 @@
+# Each maze is padded with a wall border so BFS needs no bounds checks.
+# The grid is flattened into one byte array and expanded level by level
+# from the start; the level at which the exit is first reached is the
+# answer, or -1 if the queue empties before reaching it.
+
 import os
 from collections import deque
 
