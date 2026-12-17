@@ -1,5 +1,4 @@
 import os
-from collections import deque
 
 WALL_BYTE = 35   # '#'
 START_BYTE = 83  # 'S'
@@ -19,13 +18,15 @@ def solve_maze(lines):
 
     visited = bytearray(len(board))
     visited[origin] = 1
-    queue = deque([origin])
+    queue = [origin]
+    head = 0
     distance = 0
 
-    while queue:
+    while head < len(queue):
         distance += 1
-        for _ in range(len(queue)):
-            pos = queue.popleft()
+        for _ in range(len(queue) - head):
+            pos = queue[head]
+            head += 1
             for delta in (-width, width, -1, 1):
                 nxt = pos + delta
                 if nxt == target:
